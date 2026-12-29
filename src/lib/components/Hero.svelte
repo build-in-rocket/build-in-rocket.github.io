@@ -2,7 +2,7 @@
 	import { parallax } from '#lib/attachments/parallax.ts';
 </script>
 
-<section id="top" class="relative blueprint-grid pt-16 pb-12 overflow-hidden">
+<section id="top" class="relative blueprint-grid pt-16 pb-24 min-h-screen">
 	<div
 		class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 mb-6 flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold tracking-widest uppercase text-space-black/65"
 	>
