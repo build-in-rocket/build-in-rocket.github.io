@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--warm-white: #f2f0eb;
+	--obsidian: #0a0a0b;
+	--rocket-orange: #e8641e;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background-color: var(--warm-white);
+	color: var(--obsidian);
+	font-family: 'Manrope', sans-serif;
+	overflow-x: clip;
+}
+
+.parallax-layer {
+	will-change: transform, opacity;
+	transition: transform 0.08s linear;
+}
+
+.accordion-content {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-item[data-open='true'] .accordion-content {
+	grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+	overflow: hidden;
+}
+
+.accordion-item[data-open='true'] .accordion-plus-v {
+	transform: scaleY(0);
+}
+
+.accordion-plus-v {
+	transform-origin: center;
+	transition: transform 220ms ease;
+}
+
+@keyframes pulseDot {
+	0%,
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 0.45;
+		transform: translateY(5px);
+	}
+}
+
+.scroll-dot {
+	animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.blueprint-grid {
+	background-color: var(--warm-white);
+	background-image:
+		linear-gradient(to right, rgba(10, 10, 11, 0.055) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(10, 10, 11, 0.055) 1px, transparent 1px),
+		linear-gradient(to right, rgba(10, 10, 11, 0.025) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(10, 10, 11, 0.025) 1px, transparent 1px);
+	background-size:
+		120px 120px,
+		120px 120px,
+		24px 24px,
+		24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.parallax-layer,
+	.scroll-dot {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+	}
+}
