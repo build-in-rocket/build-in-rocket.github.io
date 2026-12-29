@@ -30,10 +30,14 @@
 					>
 						IDEMU,<br />SIAP MELUNCUR
 					</h1>
+					<p class="mt-6 text-[15px] leading-relaxed font-light text-space-black/75 max-w-[460px]">
+						Rancang, bangun, dan lepaskan produk digital dengan presisi teknis — dari
+						konsep hingga orbit.
+					</p>
 				</div>
 			</div>
 			<div
-				class="col-span-12 lg:col-span-3 pb-2 flex flex-col items-start lg:items-end text-left lg:text-right parallax-layer"
+				class="col-span-12 lg:col-span-3 pt-6 lg:pt-0 pb-2 flex flex-col items-start lg:items-end text-left lg:text-right parallax-layer"
 				{@attach parallax(-0.06)}
 			>
 				<div
