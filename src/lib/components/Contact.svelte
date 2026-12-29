@@ -3,7 +3,7 @@
 	import Footer from './Footer.svelte';
 </script>
 
-<div class="relative bg-space-black overflow-hidden">
+<div class="relative bg-space-black">
 	<!-- Galaxy nebula and layered starfield backdrop -->
 	<div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
 		<!-- Subtle galaxy band and soft nebula glow -->
@@ -265,7 +265,7 @@
 							masa, dan arsitektur terbaik sebelum kode pertama ditulis.
 						</p>
 						<a
-							href="https://wa.me/6281234567890"
+							href="https://wa.me/6285180778247"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded bg-rocket-orange text-space-black text-[14px] font-semibold tracking-wide hover:opacity-90 transition-opacity"
