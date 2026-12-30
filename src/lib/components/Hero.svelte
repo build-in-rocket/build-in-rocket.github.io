@@ -23,7 +23,7 @@
 			<div class="col-span-12 lg:col-span-9 parallax-layer" {@attach parallax(-0.12)}>
 				<div class="inline-block bg-warm-white/80 backdrop-blur-sm rounded-md px-5 py-4 lg:-ml-5">
 					<p class="text-[12px] font-semibold tracking-widest uppercase text-space-black/65 mb-5">
-						Studio Pengembangan Web Independen
+						Pengembang Website Independen
 					</p>
 					<h1
 						class="text-[40px] sm:text-[56px] lg:text-[80px] leading-none font-extrabold tracking-tight text-space-black uppercase"
@@ -31,8 +31,8 @@
 						IDEMU,<br />SIAP MELUNCUR
 					</h1>
 					<p class="mt-6 text-[15px] leading-relaxed font-light text-space-black/75 max-w-[460px]">
-						Rancang, bangun, dan lepaskan produk digital dengan presisi teknis — dari
-						konsep hingga orbit.
+						Rancang, dan bangun produk digital dengan presisi tinggi — dari
+						konsep hingga <b class="bold italic">online</b> di internet .
 					</p>
 				</div>
 			</div>
@@ -44,12 +44,12 @@
 					class="bg-warm-white/80 backdrop-blur-sm rounded-md p-4 flex flex-col items-start lg:items-end"
 				>
 					<p class="text-[14px] leading-relaxed font-light text-space-black/75 mb-6 max-w-[240px]">
-						Merancang produk digital yang presisi, cepat, dan dibangun untuk melesat jauh.
+						Merancang produk digital yang solid, aman, cepat dan tangguh.
 					</p>
 					<div
 						class="flex items-center gap-3 text-[12px] font-semibold tracking-widest uppercase text-space-black/70"
 					>
-						<span>Gulir ke bawah</span>
+						<span>Scroll ke bawah</span>
 						<span
 							class="w-5 h-8 rounded-full border border-space-black/25 flex items-start justify-center pt-1.5 bg-warm-white"
 						>

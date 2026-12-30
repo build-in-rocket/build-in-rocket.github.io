@@ -45,8 +45,7 @@
 
 	<!-- Main obsidian planetary horizon dome with orange atmospheric rim -->
 	<svg
-		class="absolute inset-x-0 bottom-0 w-full h-full parallax-layer pointer-events-none"
-		{@attach parallax(0.04)}
+		class="absolute inset-x-0 -bottom-px w-full h-full pointer-events-none"
 		viewBox="0 0 1280 256"
 		preserveAspectRatio="none"
 		fill="none"
@@ -55,12 +54,6 @@
 	>
 		<path d="M-40 208C340 94 940 94 1320 208V264H-40V208Z" fill="#0A0A0B"></path>
 		<path d="M-40 208C340 94 940 94 1320 208" stroke="#E8641E" stroke-width="1.5"></path>
-		<path
-			d="M40 220C380 122 900 122 1240 220"
-			stroke="#F2F0EB"
-			stroke-opacity="0.14"
-			stroke-width="1"
-		></path>
 
 		<!-- Center telemetry crossing node -->
 		<circle cx="640" cy="122" r="4" fill="#E8641E"></circle>

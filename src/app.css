@@ -66,25 +66,6 @@ body {
 	animation: pulseDot 2.2s ease-in-out infinite;
 }
 
-.showcase-viewport {
-	scrollbar-width: none;
-	-ms-overflow-style: none;
-}
-
-.showcase-viewport::-webkit-scrollbar {
-	display: none;
-}
-
-.showcase-track {
-	display: flex;
-	width: max-content;
-	will-change: transform;
-}
-
-#showcase-viewport:not(.showcase-in-middle) article {
-	pointer-events: none;
-}
-
 .blueprint-grid {
 	background-color: var(--warm-white);
 	background-image:
@@ -101,8 +82,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
 	.parallax-layer,
-	.scroll-dot,
-	.showcase-track {
+	.scroll-dot {
 		animation: none !important;
 		transition: none !important;
 		transform: none !important;
