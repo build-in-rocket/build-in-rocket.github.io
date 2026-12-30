@@ -4,7 +4,6 @@
 	import Services from '#lib/components/Services.svelte';
 	import Process from '#lib/components/Process.svelte';
 	import Showcase from '#lib/components/Showcase.svelte';
-	import ProjectModal from '#lib/components/ProjectModal.svelte';
 	import CursorExhaust from '#lib/components/CursorExhaust.svelte';
 	import ShootingStars from '#lib/components/ShootingStars.svelte';
 	import HorizonTransition from '#lib/components/HorizonTransition.svelte';
@@ -28,7 +27,6 @@
 		<Services />
 		<Process />
 		<Showcase />
-		<ProjectModal />
 		<HorizonTransition />
 		<Contact />
 	</main>

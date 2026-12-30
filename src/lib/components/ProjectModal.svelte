@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import ShootingStars from '#lib/components/ShootingStars.svelte';
 
 	type Slide = {
 		label: string;
@@ -137,7 +138,7 @@
 	let activeSlideIndex = $state(0);
 	let activePreset = $state<GalleryPreset | null>(null);
 
-	function buildWaUrl(category: string, title: string, spec: string): string {
+	export function buildWaUrl(category: string, title: string, spec: string): string {
 		const base = 'https://wa.me/6285180778247';
 		const label = [category, title].filter(Boolean).join(' — ');
 		let msg = 'Halo Build in Rocket, saya tertarik membuat proyek seperti "' + label + '".';
@@ -148,7 +149,7 @@
 		return base + '?text=' + encodeURIComponent(msg);
 	}
 
-	function openPreview(category: string, title: string, imageSrc: string, spec: string) {
+	export function openPreview(category: string, title: string, imageSrc: string, spec: string) {
 		const key = (category || '01').slice(0, 2);
 		activePreset = GALLERY_PRESETS[key] || GALLERY_PRESETS['01'];
 		activeCategory = category;
@@ -177,6 +178,10 @@
 	function goToSlide(index: number) {
 		if (!activePreset) return;
 		activeSlideIndex = index;
+	}
+
+	function onBackdropClick(e: MouseEvent) {
+		if (e.target === e.currentTarget) closePreview();
 	}
 
 	onMount(() => {
@@ -208,14 +213,25 @@
 		aria-labelledby="modal-project-title"
 		class="fixed inset-0 z-[70] flex items-center justify-center bg-space-black/90 backdrop-blur-md p-6 md:p-10"
 		id="project-preview-modal"
+		tabindex="-1"
+		onclick={onBackdropClick}
+		onkeydown={(e) => {
+			if (e.key === 'Escape') closePreview();
+		}}
 	>
-		<div class="relative w-full max-w-[1040px] rounded-md border border-rocket-orange/80 bg-space-black text-warm-white overflow-hidden">
+		<ShootingStars class="absolute inset-0 pointer-events-none z-0" id="modal-shooting-stars-canvas" density={8} />
+		<div
+			class="relative z-10 w-full max-w-[1040px] max-h-[calc(100vh-3rem)] md:max-h-[calc(100vh-5rem)] rounded-md border border-rocket-orange/80 bg-space-black text-warm-white overflow-y-auto overflow-x-hidden"
+		>
 			<!-- Top Editorial Header -->
 			<div class="px-6 md:px-8 py-5 border-b border-warm-white/15 flex items-center justify-between gap-4">
 				<div class="flex items-center gap-4">
 					<div>
 						<div class="flex items-center gap-3 mb-1">
-							<span class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70" id="modal-project-category">
+							<span
+								class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70"
+								id="modal-project-category"
+							>
 								{activeCategory}
 							</span>
 							<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-warm-white/90">
@@ -230,7 +246,8 @@
 				</div>
 				<div class="flex items-center gap-3">
 					<span
-						class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70 border border-warm-white/20 px-3 py-1.5 rounded" id="modal-slide-counter"
+						class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70 border border-warm-white/20 px-3 py-1.5 rounded"
+						id="modal-slide-counter"
 					>
 						{slideCounter}
 					</span>
@@ -249,19 +266,37 @@
 			<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 bg-space-black">
 				<!-- Left: Stage + Thumbnails -->
 				<div class="lg:col-span-8 flex flex-col gap-4">
-					<div class="relative rounded-md border border-warm-white/15 overflow-hidden bg-warm-white/5 aspect-[16/10]">
-						<span aria-hidden="true" class="pointer-events-none absolute top-3 left-3 z-10 text-[11px] font-mono text-warm-white/40">+</span>
-						<span aria-hidden="true" class="pointer-events-none absolute top-3 right-3 z-10 text-[11px] font-mono text-warm-white/40">+</span>
-						<span aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 z-10 text-[11px] font-mono text-warm-white/40">+</span>
-						<span aria-hidden="true" class="pointer-events-none absolute bottom-3 right-3 z-10 text-[11px] font-mono text-warm-white/40">+</span>
+					<div
+						class="relative rounded-md border border-warm-white/15 overflow-hidden bg-warm-white/5 h-[clamp(190px,33vh,340px)]"
+					>
+						<!-- Subtle Technical Corner Marks -->
+						<span
+							class="pointer-events-none absolute top-3 left-3 z-10 text-[11px] font-mono text-warm-white/40"
+							aria-hidden="true">+</span
+						>
+						<span
+							class="pointer-events-none absolute top-3 right-3 z-10 text-[11px] font-mono text-warm-white/40"
+							aria-hidden="true">+</span
+						>
+						<span
+							class="pointer-events-none absolute bottom-3 left-3 z-10 text-[11px] font-mono text-warm-white/40"
+							aria-hidden="true">+</span
+						>
+						<span
+							class="pointer-events-none absolute bottom-3 right-3 z-10 text-[11px] font-mono text-warm-white/40"
+							aria-hidden="true">+</span
+						>
+
 						<img
-							alt="Pratinjau galeri proyek"
+							alt={`${activeTitle} — ${currentSlide?.label ?? ''}`}
 							class="w-full h-full object-cover transition-all duration-300"
 							id="modal-project-image"
 							src={activeImageSrc}
 							style:transform={currentSlide?.transform}
 							style:transform-origin={currentSlide?.origin}
 						/>
+
+						<!-- Prev / Next Stage Controls -->
 						<button
 							aria-label="Tampilan sebelumnya"
 							class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-space-black/85 border border-warm-white/25 text-warm-white flex items-center justify-center hover:border-rocket-orange transition-colors"
@@ -269,8 +304,14 @@
 							type="button"
 							onclick={prevSlide}
 						>
-							<svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-								<path d="M10 3.5L5.5 8L10 12.5" stroke="#F2F0EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M10 3.5L5.5 8L10 12.5"
+									stroke="#F2F0EB"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								></path>
 							</svg>
 						</button>
 						<button
@@ -280,8 +321,14 @@
 							type="button"
 							onclick={nextSlide}
 						>
-							<svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-								<path d="M6 3.5L10.5 8L6 12.5" stroke="#F2F0EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M6 3.5L10.5 8L6 12.5"
+									stroke="#F2F0EB"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								></path>
 							</svg>
 						</button>
 					</div>
@@ -289,42 +336,23 @@
 					<!-- Active Slide Caption -->
 					<div class="flex items-center justify-between gap-4 px-1">
 						<div>
-							<span class="text-[11px] font-semibold tracking-widest uppercase text-rocket-orange" id="modal-slide-label">
+							<span
+								class="text-[11px] font-semibold tracking-widest uppercase text-rocket-orange"
+								id="modal-slide-label"
+							>
 								{currentSlide?.label}
 							</span>
-							<p class="text-[13px] leading-relaxed font-light text-warm-white/75 mt-1" id="modal-slide-caption">
+							<p class="text-[13px] font-light text-warm-white/80 mt-0.5" id="modal-slide-caption">
 								{currentSlide?.caption}
 							</p>
 						</div>
-						<a
-							href={waUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-rocket-orange text-space-black text-[12px] font-bold tracking-wide hover:opacity-90 transition-opacity"
-							id="modal-cta-link"
-							onclick={closePreview}
-						>
-							<span>Buat seperti ini</span>
-							<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
-									stroke="#0A0A0B"
-									stroke-width="1.6"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								></path>
-							</svg>
-						</a>
 					</div>
 
-					<!-- Thumbnails -->
-					<div class="flex flex-col gap-2 mt-2" id="modal-thumbnails">
-						{#each activePreset?.slides as slide, idx (slide.label)}
+					<!-- 3-Thumbnail Strip -->
+					<div class="grid grid-cols-3 gap-3" id="modal-thumbnails">
+						{#each activePreset?.slides ?? [] as slide, idx (slide.label)}
 							<button
-								class={`
-									group text-left rounded border overflow-hidden bg-warm-white/5 transition-all duration-200 hover:opacity-100
-									${idx === activeSlideIndex ? 'border-rocket-orange opacity-100' : 'border-warm-white/15 opacity-60'}
-								`}
+								class={`group text-left rounded border overflow-hidden bg-warm-white/5 transition-all duration-200 hover:opacity-100 ${idx === activeSlideIndex ? 'border-rocket-orange opacity-100' : 'border-warm-white/15 opacity-60'}`}
 								type="button"
 								onclick={() => goToSlide(idx)}
 							>
@@ -337,7 +365,9 @@
 										style:transform-origin={slide.origin}
 									/>
 								</div>
-								<div class="px-2.5 py-1.5 bg-space-black border-t border-warm-white/10 text-[10px] font-semibold tracking-wider uppercase text-warm-white/80 truncate">
+								<div
+									class="px-2.5 py-1.5 bg-space-black border-t border-warm-white/10 text-[10px] font-semibold tracking-wider uppercase text-warm-white/80 truncate"
+								>
 									{slide.label}
 								</div>
 							</button>
@@ -345,41 +375,65 @@
 					</div>
 				</div>
 
-				<!-- Right: Specs -->
-				<div class="lg:col-span-4 flex flex-col gap-4">
-					<div class="border-t pt-6">
-						<span class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70 block mb-3">
+				<!-- Right: Editorial Spec & Actions -->
+				<div
+					class="lg:col-span-4 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-warm-white/15 pt-5 lg:pt-0 lg:pl-7"
+				>
+					<div>
+						<span class="block text-[11px] font-semibold tracking-widest uppercase text-warm-white/60 mb-2">
 							Ringkasan Arsitektur
 						</span>
-						<p id="modal-project-spec" class="text-[13px] leading-relaxed font-light text-warm-white/75 mb-4">
+						<p
+							id="modal-project-spec"
+							class="text-[14px] leading-relaxed font-light text-warm-white/85 mb-6"
+						>
 							{activeSpec}
 						</p>
-					</div>
-					<div class="border-t pt-6">
-						<span class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70 block mb-3">
+
+						<span class="block text-[11px] font-semibold tracking-widest uppercase text-warm-white/60 mb-3">
 							Spesifikasi Utama
 						</span>
-						<ul class="space-y-2" id="modal-project-highlights">
-							{#each activePreset?.highlights as point}
+						<ul class="space-y-2.5 text-[13px] text-warm-white/85" id="modal-project-highlights">
+							{#each activePreset?.highlights ?? [] as point}
 								<li class="flex items-start gap-2.5">
 									<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rocket-orange shrink-0"></span>
-									<span class="text-[13px] font-light text-warm-white/75 leading-relaxed">{point}</span>
+									<span>{point}</span>
 								</li>
 							{/each}
 						</ul>
 					</div>
+
+					<div class="mt-8 pt-5 border-t border-warm-white/15 flex items-center gap-2.5">
+						<a
+							id="modal-cta-link"
+							href={waUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-rocket-orange text-space-black text-[13px] font-bold tracking-wide hover:opacity-90 transition-opacity"
+							onclick={closePreview}
+						>
+							<span>Buat seperti ini</span>
+							<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+									stroke="#0A0A0B"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								></path>
+							</svg>
+						</a>
+						<button
+							id="modal-close-secondary"
+							type="button"
+							class="shrink-0 px-4 py-3 rounded bg-warm-white text-space-black text-[12px] font-semibold tracking-wide hover:bg-warm-white/90 transition-colors"
+							onclick={closePreview}
+						>
+							Kembali
+						</button>
+					</div>
 				</div>
 			</div>
-
-			<button
-				class="fixed inset-x-0 bottom-0 z-[80] flex items-center justify-center px-6 md:px-8 py-4 bg-gradient-to-t from-space-black via-space-black/80 to-transparent"
-				id="modal-close-secondary"
-				onclick={closePreview}
-			>
-				<span class="text-[11px] font-semibold tracking-widest uppercase text-warm-white/70">
-					Right Click to Exit
-				</span>
-			</button>
 		</div>
 	</div>
 {/if}

@@ -2,11 +2,17 @@
 	import { onMount } from 'svelte';
 
 	let canvas: HTMLCanvasElement | null = null;
+	let {
+		class: className = 'fixed inset-0 pointer-events-none z-[45]',
+		id = 'shooting-stars-canvas',
+		density = 1
+	}: { class?: string; id?: string; density?: number } = $props();
 
 	onMount(() => {
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d')!;
 
+		let rafId = 0;
 		const dpr = Math.min(window.devicePixelRatio || 1, 2);
 		let sw = 0;
 		let sh = 0;
@@ -37,7 +43,7 @@
 
 		const shootingStars: Star[] = [];
 		let lastStarTime = 0;
-		let nextSpawnIn = 0.4;
+		let nextSpawnIn = 0.15 / Math.max(1, density);
 
 		function spawnShootingStar() {
 			const goRight = Math.random() > 0.45;
@@ -63,10 +69,14 @@
 			nextSpawnIn -= dt;
 			if (nextSpawnIn <= 0) {
 				spawnShootingStar();
-				if (Math.random() < 0.28) {
+				const extraChance = Math.min(0.8, 0.28 * density);
+				if (Math.random() < extraChance) {
 					spawnShootingStar();
 				}
-				nextSpawnIn = 1.1 + Math.random() * 2.2;
+				if (Math.random() < extraChance * 0.5) {
+					spawnShootingStar();
+				}
+				nextSpawnIn = (1.1 + Math.random() * 2.2) / Math.max(1, density);
 			}
 
 			ctx.clearRect(0, 0, sw, sh);
@@ -107,12 +117,13 @@
 				ctx.fill();
 			}
 
-			window.requestAnimationFrame(tick);
+			rafId = window.requestAnimationFrame(tick);
 		}
 
-		window.requestAnimationFrame(tick);
+		rafId = window.requestAnimationFrame(tick);
 
 		return () => {
+			window.cancelAnimationFrame(rafId);
 			window.removeEventListener('resize', resize);
 		};
 	});
@@ -121,6 +132,6 @@
 <canvas
 	bind:this={canvas}
 	aria-hidden="true"
-	class="fixed inset-0 pointer-events-none z-[45]"
-	id="shooting-stars-canvas"
+	class={className}
+	id={id}
 ></canvas>
