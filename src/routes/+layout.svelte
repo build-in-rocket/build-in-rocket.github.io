@@ -1,5 +1,5 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/v1-logo.png';
 	import type { LayoutProps } from './$types';
 	import '../app.css';
 

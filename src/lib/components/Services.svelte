@@ -53,6 +53,19 @@
 			thumbAlt: 'Pratinjau mini Sistem Informasi',
 			caption: 'Antarmuka Sistem Informasi',
 			badge: 'Terintegrasi'
+		},
+		{
+			id: 'ecommerce',
+			number: '04',
+			title: 'E-Commerce',
+			description:
+				'Katalog produk modern dengan alur pembayaran ringkas, pencarian cepat, dan manajemen stok otomatis.',
+			image: '/images/laptop_ecommerce.jpg',
+			imageAlt: 'Pratinjau antarmuka E-Commerce pada layar laptop',
+			thumb: null,
+			thumbAlt: '',
+			caption: 'Antarmuka E-Commerce',
+			badge: 'Konversi Tinggi'
 		}
 	];
 

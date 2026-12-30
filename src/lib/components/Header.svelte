@@ -6,8 +6,8 @@
 <header class="sticky top-0 z-50 bg-warm-white/95 border-b border-space-black/10">
 	<div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
 		<a href="#top" class="flex items-center gap-3 group">
-			<span class="w-8 h-8 rounded-full border border-space-black/20 flex items-center justify-center group-hover:border-rocket-orange transition-colors">
-				<img src={logo} alt="Build in Rocket logo" class="w-6 h-6" />
+			<span class="w-8 h-8 rounded-full overflow-hidden border border-space-black/20 flex items-center justify-center group-hover:border-rocket-orange transition-colors">
+				<img src={logo} alt="Build in Rocket logo" class="w-full h-full object-cover object-center" />
 			</span>
 			<span class="text-[15px] font-semibold tracking-tight text-space-black">Build in Rocket</span>
 		</a>
